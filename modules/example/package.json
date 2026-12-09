@@ -1,0 +1,49 @@
+{
+  "name": "@hebilicious/nuxt-example",
+  "version": "0.0.0",
+  "description": "An example Nuxt module, rendered from the nuxt-module template.",
+  "license": "MIT",
+  "files": [
+    "dist"
+  ],
+  "type": "module",
+  "main": "./src/module.ts",
+  "exports": {
+    ".": {
+      "types": "./.nuxt/module-builder/types.d.mts",
+      "import": "./src/module.ts"
+    }
+  },
+  "publishConfig": {
+    "main": "./dist/module.mjs",
+    "exports": {
+      ".": {
+        "types": "./dist/types.d.mts",
+        "import": "./dist/module.mjs"
+      }
+    }
+  },
+  "dependencies": {
+    "@nuxt/kit": "catalog:nuxt-module"
+  },
+  "devDependencies": {
+    "@nuxt/devtools": "catalog:nuxt-module",
+    "@nuxt/module-builder": "catalog:nuxt-module",
+    "@nuxt/schema": "catalog:nuxt-module",
+    "@nuxt/test-utils": "catalog:nuxt-module",
+    "@vue/test-utils": "catalog:nuxt-module",
+    "happy-dom": "catalog:nuxt-module",
+    "nuxt": "catalog:nuxt-module",
+    "tsdown": "catalog:nuxt-module",
+    "typescript": "catalog:nuxt-module",
+    "vite": "catalog:nuxt-module",
+    "vite-plus": "catalog:nuxt-module",
+    "vitest": "catalog:nuxt-module",
+    "vize": "catalog:nuxt-module",
+    "vue": "catalog:nuxt-module",
+    "vue-tsc": "catalog:nuxt-module"
+  },
+  "peerDependencies": {
+    "nuxt": "^4.7.0 || ^5.0.0-0"
+  }
+}

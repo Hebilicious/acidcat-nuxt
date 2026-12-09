@@ -1,0 +1,27 @@
+# Task worktrees, one for each branch.
+.worktrees/
+
+# Dependencies and toolchains
+node_modules/
+.pnpm-store/
+.proto/
+
+# Build output and Nuxt state, wherever a module lives
+**/dist/
+**/.nuxt/
+**/.output/
+**/.data/
+
+# Tool state
+.moon/cache/
+.moon/docker/
+**/.vize/
+hk.local.pkl
+
+# Temporary files and disposable artifacts
+.tmp/
+.artifacts/
+
+# Local secrets never belong in the repository
+.env
+.env.*
