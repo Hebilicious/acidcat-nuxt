@@ -70,7 +70,8 @@ const counterChanged = Event.make({
 
 const app = App.make({
   title: "Nuxt playground",
-  description: "A small counter application served through @acid-cat/nuxt.",
+  description:
+    "A small counter application served through @hebilicious/acidcat-nuxt.",
   targets: {
     api: { surfaces: ["http"] },
     app: { surfaces: ["typescript", "webmcp"] },

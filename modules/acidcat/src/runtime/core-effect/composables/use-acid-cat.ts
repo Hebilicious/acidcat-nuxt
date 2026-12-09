@@ -30,7 +30,7 @@ function requireEffectContext(): AcidCatEffectContext {
   const context = nuxtApp.$acidCatEffect;
   if (context === undefined) {
     throw new Error(
-      '@acid-cat/nuxt/effect: no AcidCat core-effect session is available (configure acidCat.core: "effect" and acidCat.http in nuxt.config.ts).'
+      '@hebilicious/acidcat-nuxt/effect: no AcidCat core-effect session is available (configure acidCat.core: "effect" and acidCat.http in nuxt.config.ts).'
     );
   }
   return context;

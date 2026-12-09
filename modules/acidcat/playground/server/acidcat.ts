@@ -7,7 +7,7 @@ import {
   mcpHandler,
   ok,
 } from "@acid-cat/core-ts";
-import { defineAcidCatServer } from "@acid-cat/nuxt/server";
+import { defineAcidCatServer } from "@hebilicious/acidcat-nuxt/server";
 import { z } from "zod";
 
 interface RequestContext {
@@ -45,7 +45,8 @@ const LimitReached = z.object({ max: z.number().int() });
 
 const app = defineApp<RequestContext>({
   title: "Nuxt playground",
-  description: "A small counter application served through @acid-cat/nuxt.",
+  description:
+    "A small counter application served through @hebilicious/acidcat-nuxt.",
   targets: {
     api: { surfaces: ["http"] },
     app: { surfaces: ["typescript", "webmcp"] },

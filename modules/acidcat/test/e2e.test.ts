@@ -39,7 +39,7 @@ async function pingWebSocket(
   return await promise;
 }
 
-describe("@acid-cat/nuxt with @acid-cat/core-ts", async () => {
+describe("@hebilicious/acidcat-nuxt with @acid-cat/core-ts", async () => {
   await setup({
     rootDir: playgroundDir,
     nuxtConfig: {

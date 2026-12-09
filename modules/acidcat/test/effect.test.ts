@@ -13,7 +13,7 @@ const fixtureDir = fileURLToPath(
   new URL("fixtures/core-effect", import.meta.url)
 );
 
-describe("@acid-cat/nuxt with @acid-cat/core-effect", async () => {
+describe("@hebilicious/acidcat-nuxt with @acid-cat/core-effect", async () => {
   await setup({
     rootDir: fixtureDir,
     nuxtConfig: {

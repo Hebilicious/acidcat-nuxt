@@ -1,7 +1,7 @@
 {
   "acidcat": "0.1",
   "title": "Nuxt playground",
-  "description": "A small counter application served through @acid-cat/nuxt.",
+  "description": "A small counter application served through @hebilicious/acidcat-nuxt.",
   "targets": {
     "api": {
       "surfaces": [

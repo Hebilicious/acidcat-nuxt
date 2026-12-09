@@ -1,8 +1,8 @@
-# `@acid-cat/nuxt`
+# `@hebilicious/acidcat-nuxt`
 
 Serve AcidCat catalogs in Nuxt 4.7 and Nuxt 5 apps with `@acid-cat/core-ts` or `@acid-cat/core-effect`.
 
-`@acid-cat/nuxt` validates the catalog at build time, generates target-scoped client declarations behind `#acid-cat`, mounts portable HTTP and MCP server routes, forwards SSR calls in-process with cookies, provides reactive Vue composables, and installs WebMCP in the browser with activity tracking.
+`@hebilicious/acidcat-nuxt` validates the catalog at build time, generates target-scoped client declarations behind `#acid-cat`, mounts portable HTTP and MCP server routes, forwards SSR calls in-process with cookies, provides reactive Vue composables, and installs WebMCP in the browser with activity tracking.
 
 ## Install
 
@@ -10,19 +10,19 @@ Install the module with one TypeScript core:
 
 ```sh
 # Plain TypeScript core
-pnpm add @acid-cat/nuxt @acid-cat/core-ts
+pnpm add @hebilicious/acidcat-nuxt @acid-cat/core-ts
 
 # Effect core
-pnpm add @acid-cat/nuxt @acid-cat/core-effect effect
+pnpm add @hebilicious/acidcat-nuxt @acid-cat/core-effect effect
 ```
 
 ## Configure
 
-Add `@acid-cat/nuxt` to `nuxt.config.ts`:
+Add `@hebilicious/acidcat-nuxt` to `nuxt.config.ts`:
 
 ```ts
 export default defineNuxtConfig({
-  modules: ["@acid-cat/nuxt"],
+  modules: ["@hebilicious/acidcat-nuxt"],
   acidCat: {
     catalog: "catalog.acidcat.json",
     core: "ts", // or "effect"
@@ -57,7 +57,7 @@ Create `server/acidcat.ts` and export `defineAcidCatServer(...)`. The module sup
 
 ```ts
 import { httpHandler, mcpHandler } from "@acid-cat/core-ts";
-import { defineAcidCatServer } from "@acid-cat/nuxt/server";
+import { defineAcidCatServer } from "@hebilicious/acidcat-nuxt/server";
 
 import { app, toJsonSchema } from "./app";
 
@@ -87,7 +87,7 @@ export default defineAcidCatServer({
 
 ```ts
 import { Http, Mcp } from "@acid-cat/core-effect";
-import { defineAcidCatServer } from "@acid-cat/nuxt/server";
+import { defineAcidCatServer } from "@hebilicious/acidcat-nuxt/server";
 
 import { app, requestLayer } from "./app";
 

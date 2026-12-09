@@ -39,7 +39,7 @@ function requireTsContext(): AcidCatTsContext {
   const context = nuxtApp.$acidCat;
   if (context === undefined) {
     throw new Error(
-      "@acid-cat/nuxt: no AcidCat core-ts session is available (configure acidCat.http in nuxt.config.ts)."
+      "@hebilicious/acidcat-nuxt: no AcidCat core-ts session is available (configure acidCat.http in nuxt.config.ts)."
     );
   }
   return context;

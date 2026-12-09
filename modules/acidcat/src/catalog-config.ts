@@ -89,14 +89,14 @@ function parseCatalogDocument(
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
     throw new Error(
-      `@acid-cat/nuxt: ${sourceLabel} is not valid JSON: ${message}`,
+      `@hebilicious/acidcat-nuxt: ${sourceLabel} is not valid JSON: ${message}`,
       { cause: error }
     );
   }
   const report = check(parsed, text);
   if (report.errors.length > 0) {
     throw new Error(
-      `@acid-cat/nuxt: invalid catalog ${sourceLabel}:\n- ${report.errors.join("\n- ")}`
+      `@hebilicious/acidcat-nuxt: invalid catalog ${sourceLabel}:\n- ${report.errors.join("\n- ")}`
     );
   }
   // SAFETY: @acid-cat/cli check() validates parsed against schemas/catalog.schema.json and isCatalog before returning zero errors.
@@ -132,12 +132,12 @@ function resolveSingleSurfaceTarget(
     const target = catalog.targets[explicit];
     if (target === undefined) {
       throw new Error(
-        `@acid-cat/nuxt: ${optionName}.target "${explicit}" is not defined in catalog.targets.`
+        `@hebilicious/acidcat-nuxt: ${optionName}.target "${explicit}" is not defined in catalog.targets.`
       );
     }
     if (!target.surfaces.includes(surface)) {
       throw new Error(
-        `@acid-cat/nuxt: ${optionName}.target "${explicit}" does not declare the "${surface}" surface (surfaces: ${target.surfaces.join(", ") || "none"}).`
+        `@hebilicious/acidcat-nuxt: ${optionName}.target "${explicit}" does not declare the "${surface}" surface (surfaces: ${target.surfaces.join(", ") || "none"}).`
       );
     }
     return explicit;
@@ -148,12 +148,12 @@ function resolveSingleSurfaceTarget(
   }
   if (matches.length > 1) {
     throw new Error(
-      `@acid-cat/nuxt: multiple targets declare the "${surface}" surface (${matches.join(", ")}); set acidCat.${optionName}.target explicitly.`
+      `@hebilicious/acidcat-nuxt: multiple targets declare the "${surface}" surface (${matches.join(", ")}); set acidCat.${optionName}.target explicitly.`
     );
   }
   if (required) {
     throw new Error(
-      `@acid-cat/nuxt: no target in catalog declares the "${surface}" surface; set acidCat.${optionName}: false or add a "${surface}" target.`
+      `@hebilicious/acidcat-nuxt: no target in catalog declares the "${surface}" surface; set acidCat.${optionName}: false or add a "${surface}" target.`
     );
   }
   return undefined;
@@ -245,7 +245,7 @@ function resolveClientTarget(
   if (option === false) {
     if (webmcp !== undefined) {
       throw new Error(
-        "@acid-cat/nuxt: cannot disable acidCat.client while WebMCP is enabled; set acidCat.webmcp: false as well."
+        "@hebilicious/acidcat-nuxt: cannot disable acidCat.client while WebMCP is enabled; set acidCat.webmcp: false as well."
       );
     }
     return undefined;
@@ -254,7 +254,7 @@ function resolveClientTarget(
   if (explicitClient !== undefined) {
     if (catalog.targets[explicitClient] === undefined) {
       throw new Error(
-        `@acid-cat/nuxt: client.target "${explicitClient}" is not defined in catalog.targets.`
+        `@hebilicious/acidcat-nuxt: client.target "${explicitClient}" is not defined in catalog.targets.`
       );
     }
     return explicitClient;
@@ -295,7 +295,7 @@ function assertBrowserForwardingSubset(
     parts.push(`missing events: ${missingEvents.join(", ")}`);
   }
   throw new Error(
-    `@acid-cat/nuxt: browser target "${clientTarget}" cannot forward through HTTP target "${httpTarget}" (${parts.join("; ")}).`
+    `@hebilicious/acidcat-nuxt: browser target "${clientTarget}" cannot forward through HTTP target "${httpTarget}" (${parts.join("; ")}).`
   );
 }
 
@@ -311,12 +311,12 @@ export function resolveTargets(
   if (webmcp !== undefined) {
     if (http === undefined) {
       throw new Error(
-        `@acid-cat/nuxt: WebMCP target "${webmcp.target}" requires an HTTP target for browser forwarding.`
+        `@hebilicious/acidcat-nuxt: WebMCP target "${webmcp.target}" requires an HTTP target for browser forwarding.`
       );
     }
     if (clientTarget !== webmcp.target) {
       throw new Error(
-        `@acid-cat/nuxt: client.target "${clientTarget ?? ""}" must match webmcp.target "${webmcp.target}" so browser declarations cover WebMCP.`
+        `@hebilicious/acidcat-nuxt: client.target "${clientTarget ?? ""}" must match webmcp.target "${webmcp.target}" so browser declarations cover WebMCP.`
       );
     }
   }

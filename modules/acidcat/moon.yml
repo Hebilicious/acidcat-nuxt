@@ -4,7 +4,7 @@ tags: ["nuxt-module"]
 
 project:
   title: "acidcat"
-  description: "@acid-cat/nuxt: Serve AcidCat catalogs in Nuxt 4.7 and Nuxt 5 apps."
+  description: "@hebilicious/acidcat-nuxt: Serve AcidCat catalogs in Nuxt 4.7 and Nuxt 5 apps."
 
 toolchains:
   default: ["javascript", "node", "pnpm"]

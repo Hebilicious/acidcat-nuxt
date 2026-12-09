@@ -3,7 +3,7 @@ layer: "automation"
 
 project:
   title: "acidcat-nuxt"
-  description: "Repository-wide checks, git hooks, and the verify task for @acid-cat/nuxt."
+  description: "Repository-wide checks, git hooks, and the verify task for @hebilicious/acidcat-nuxt."
 
 toolchains:
   default: ["javascript", "node", "pnpm"]

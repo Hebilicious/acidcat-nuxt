@@ -334,7 +334,7 @@ function resolvePublicPaths(
 
 export default defineNuxtModule<ModuleOptions>({
   meta: {
-    name: "@acid-cat/nuxt",
+    name: "@hebilicious/acidcat-nuxt",
     configKey: "acidCat",
     compatibility: { nuxt: ">=4.7.0" },
   },
@@ -344,7 +344,7 @@ export default defineNuxtModule<ModuleOptions>({
     allowedOrigins: "same-origin",
   },
   async setup(options, nuxt) {
-    const logger = useLogger("@acid-cat/nuxt");
+    const logger = useLogger("@hebilicious/acidcat-nuxt");
     const resolver = createResolver(import.meta.url);
     const resolve = (targetPath: string) => resolver.resolve(targetPath);
 
@@ -364,7 +364,7 @@ export default defineNuxtModule<ModuleOptions>({
     );
     if (!existsSync(catalogFile)) {
       throw new Error(
-        `@acid-cat/nuxt: catalog file not found at ${catalogFile}.`
+        `@hebilicious/acidcat-nuxt: catalog file not found at ${catalogFile}.`
       );
     }
 
@@ -372,7 +372,7 @@ export default defineNuxtModule<ModuleOptions>({
       const text = readFileSync(catalogFile, "utf-8");
       const { catalog, warnings } = validateCatalogText(text, catalogFile);
       for (const warning of warnings) {
-        logger.warn(`@acid-cat/nuxt: ${warning}`);
+        logger.warn(`@hebilicious/acidcat-nuxt: ${warning}`);
       }
       return catalog;
     };
@@ -387,7 +387,7 @@ export default defineNuxtModule<ModuleOptions>({
 
     if (isGenerate && resolvedTargets.http !== undefined) {
       logger.warn(
-        "@acid-cat/nuxt: static generation (nuxt generate) has no AcidCat server; SSR forwarding is disabled."
+        "@hebilicious/acidcat-nuxt: static generation (nuxt generate) has no AcidCat server; SSR forwarding is disabled."
       );
     }
 
@@ -421,10 +421,10 @@ export default defineNuxtModule<ModuleOptions>({
       cwd: nuxt.options.rootDir,
     });
     const defineImport = resolve("./runtime/server/define");
-    nuxt.options.alias["@acid-cat/nuxt/server"] = defineImport;
+    nuxt.options.alias["@hebilicious/acidcat-nuxt/server"] = defineImport;
     nuxt.options.nitro.alias = {
       ...nuxt.options.nitro.alias,
-      "@acid-cat/nuxt/server": defineImport,
+      "@hebilicious/acidcat-nuxt/server": defineImport,
     };
 
     registerServerRoutes({

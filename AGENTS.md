@@ -1,6 +1,6 @@
 # Engineering rules
 
-This repository holds `@acid-cat/nuxt` (`modules/acidcat`), a Nuxt 4.7+ / Nuxt 5 module for [AcidCat](https://github.com/Hebilicious/acidcat) supporting both `@acid-cat/core-ts` and `@acid-cat/core-effect`. Read `modules/acidcat/AGENTS.md` before changing the module.
+This repository holds `@hebilicious/acidcat-nuxt` (`modules/acidcat`), a Nuxt 4.7+ / Nuxt 5 module for [AcidCat](https://github.com/Hebilicious/acidcat) supporting both `@acid-cat/core-ts` and `@acid-cat/core-effect`. Read `modules/acidcat/AGENTS.md` before changing the module.
 
 ## Layout
 
@@ -36,4 +36,4 @@ This repository holds `@acid-cat/nuxt` (`modules/acidcat`), a Nuxt 4.7+ / Nuxt 5
 
 ## Releases
 
-release-please opens a release pull request on `main`; merging it tags `acidcat/vX.Y.Z`, which starts `.github/workflows/release-acidcat.yml` to publish `@acid-cat/nuxt` to npm with OIDC trusted publishing.
+release-please opens a release pull request on `main`; merging it tags `acidcat/vX.Y.Z`, which starts `.github/workflows/release-acidcat.yml` to publish `@hebilicious/acidcat-nuxt` to npm with OIDC trusted publishing.

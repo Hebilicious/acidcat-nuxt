@@ -1,4 +1,4 @@
-# @acid-cat/nuxt
+# @hebilicious/acidcat-nuxt
 
 A Nuxt module. These rules travel with it into any monorepo; the repository's own `AGENTS.md` still applies.
 

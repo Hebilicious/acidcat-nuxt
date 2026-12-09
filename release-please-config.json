@@ -1,12 +1,15 @@
 {
   "$schema": "https://raw.githubusercontent.com/googleapis/release-please/main/schemas/config.json",
   "bump-minor-pre-major": true,
-  "pull-request-header": "Merge this pull request to tag a release of `@acid-cat/nuxt` and trigger npm trusted publishing.",
+  "always-update": true,
+  "pull-request-header": "Merge this pull request to tag a release of `@hebilicious/acidcat-nuxt` and trigger npm trusted publishing.",
   "packages": {
     "modules/acidcat": {
       "release-type": "node",
-      "package-name": "@acid-cat/nuxt",
+      "package-name": "@hebilicious/acidcat-nuxt",
       "component": "acidcat",
+      "tag-separator": "/",
+      "include-v-in-tag": true,
       "include-component-in-tag": true
     }
   }
