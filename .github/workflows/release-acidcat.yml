@@ -1,0 +1,32 @@
+name: Release acidcat to npm
+
+on:
+  push:
+    tags: ["acidcat/v*"]
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: release-npm-acidcat
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: moonrepo/setup-toolchain@966619d7b96f9e64b8b672ae3e1f70dc3aeb6dfc # v0.6.5
+        with:
+          auto-install: true
+
+      - run: pnpm install --frozen-lockfile
+
+      - run: moon run acidcat:typecheck acidcat:lint acidcat:test acidcat:build
+
+      - working-directory: modules/acidcat
+        run: |
+          pnpm pack --out "$RUNNER_TEMP/package.tgz"
+          npm publish "$RUNNER_TEMP/package.tgz" --access public --provenance

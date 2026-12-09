@@ -18,6 +18,7 @@ export default defineConfig({
     "**/node_modules/**",
     "**/*.vue",
     "**/*.tera",
+    "**/*.acidcat.json",
     ".release-please-manifest.json",
     "CHANGELOG.md",
     "pnpm-lock.yaml",
