@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.2](https://github.com/Hebilicious/acidcat-nuxt/compare/acidcat/v0.1.1...acidcat/v0.1.2) (2026-12-10)
+
+
+### Bug Fixes
+
+* **acidcat:** emit ESM #acid-cat for Nitro v2 and expose getAcidCatEvent ([#7](https://github.com/Hebilicious/acidcat-nuxt/issues/7)) ([260c200](https://github.com/Hebilicious/acidcat-nuxt/commit/260c2009914fb010fe8229fb7dbd45ff8a162dc7))
+
 ## [0.1.1](https://github.com/Hebilicious/acidcat-nuxt/compare/acidcat/v0.1.0...acidcat/v0.1.1) (2026-12-10)
 
 
