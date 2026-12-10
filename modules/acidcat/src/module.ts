@@ -269,6 +269,39 @@ function registerClientRuntime(
   }
 }
 
+interface BunTranspilerInstance {
+  readonly transformSync: (code: string) => string;
+}
+
+type BunTranspilerConstructor = new (options: {
+  readonly loader: "ts";
+}) => BunTranspilerInstance;
+
+declare global {
+  var Bun:
+    | {
+        readonly Transpiler?: BunTranspilerConstructor | undefined;
+      }
+    | undefined;
+}
+
+function stripCatalogTypes(source: string): string {
+  // BOUNDARY: Bun's node:module shim leaves stripTypeScriptTypes undefined at runtime,
+  // even though @types/node types it as always present on Node >= 24.
+  const nodeStrip: typeof stripTypeScriptTypes | undefined =
+    stripTypeScriptTypes;
+  if (nodeStrip !== undefined) {
+    return nodeStrip(source, { mode: "strip" });
+  }
+  const Transpiler = globalThis.Bun?.Transpiler;
+  if (Transpiler !== undefined) {
+    return new Transpiler({ loader: "ts" }).transformSync(source);
+  }
+  throw new Error(
+    "@hebilicious/acidcat-nuxt: runtime does not support TypeScript type stripping (requires Node >= 24 or Bun)."
+  );
+}
+
 function registerClientCatalogTemplate(params: {
   readonly nuxt: Nuxt;
   readonly core: AcidCatCore;
@@ -294,7 +327,7 @@ function registerClientCatalogTemplate(params: {
   const catalogJsTemplate = addTemplate({
     filename: "acid-cat/catalog.mjs",
     write: true,
-    getContents: () => stripTypeScriptTypes(getCatalogTs(), { mode: "strip" }),
+    getContents: () => stripCatalogTypes(getCatalogTs()),
   });
   addTemplate({
     filename: "acid-cat/catalog.d.mts",
