@@ -1,6 +1,6 @@
 {
   "name": "@hebilicious/acidcat-nuxt",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Serve AcidCat catalogs in Nuxt 4.7 and Nuxt 5 apps.",
   "keywords": [
     "acidcat",

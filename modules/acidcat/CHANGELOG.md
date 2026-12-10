@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.1](https://github.com/Hebilicious/acidcat-nuxt/compare/acidcat/v0.1.0...acidcat/v0.1.1) (2026-12-10)
+
+
+### Bug Fixes
+
+* **acidcat:** publish dependency ranges and use exported isCatalog guard ([#5](https://github.com/Hebilicious/acidcat-nuxt/issues/5)) ([9173c44](https://github.com/Hebilicious/acidcat-nuxt/commit/9173c44df6178939a7d4faad1daf46f3805f15ce))
+
 ## 0.1.0 (2026-12-10)
 
 
