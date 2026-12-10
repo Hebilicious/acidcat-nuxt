@@ -8,6 +8,7 @@
       "release-type": "node",
       "package-name": "@hebilicious/acidcat-nuxt",
       "component": "acidcat",
+      "initial-version": "0.1.0",
       "tag-separator": "/",
       "include-v-in-tag": true,
       "include-component-in-tag": true
