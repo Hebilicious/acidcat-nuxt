@@ -1,4 +1,5 @@
 import { existsSync, readFileSync } from "node:fs";
+import { stripTypeScriptTypes } from "node:module";
 import path from "node:path";
 
 import { generate } from "@acid-cat/cli";
@@ -113,12 +114,12 @@ let closingController = new AbortController();
 let httpInstance;
 let mcpInstance;
 
-function currentAllowedOrigins() {
-  const runtime = useRuntimeConfig();
+function currentAllowedOrigins(event) {
+  const runtime = useRuntimeConfig(event);
   return resolveAllowedOrigins(CONFIGURED_ORIGINS, runtime.acidCat?.allowedOrigins);
 }
 
-export function getAcidCatHttp() {
+export function getAcidCatHttp(event) {
   if (HTTP_BASE === null || HTTP_TARGET === null || typeof serverDefinition?.http !== "function") {
     return undefined;
   }
@@ -127,14 +128,14 @@ export function getAcidCatHttp() {
       base: HTTP_BASE,
       target: HTTP_TARGET,
       serveCatalog: SERVE_CATALOG,
-      allowedOrigins: currentAllowedOrigins(),
+      allowedOrigins: currentAllowedOrigins(event),
       closing: closingController.signal,
     });
   }
   return httpInstance;
 }
 
-export function getAcidCatMcp() {
+export function getAcidCatMcp(event) {
   if (MCP_PATH === null || MCP_TARGET === null || typeof serverDefinition?.mcp !== "function") {
     return undefined;
   }
@@ -142,7 +143,7 @@ export function getAcidCatMcp() {
     mcpInstance = serverDefinition.mcp({
       path: MCP_PATH,
       target: MCP_TARGET,
-      allowedOrigins: currentAllowedOrigins(),
+      allowedOrigins: currentAllowedOrigins(event),
       closing: closingController.signal,
     });
   }
@@ -201,8 +202,8 @@ function registerServerRoutes(params: {
         filename: "types/acid-cat-server.d.ts",
         getContents: () =>
           `declare module "#acid-cat/server" {\n` +
-          `  export function getAcidCatHttp(): import(${JSON.stringify(defineImport)}).AcidCatServerHttpHandler | undefined;\n` +
-          `  export function getAcidCatMcp(): import(${JSON.stringify(defineImport)}).AcidCatServerMcpHandler | undefined;\n` +
+          `  export function getAcidCatHttp(event?: import("nuxt/server").RequestEvent): import(${JSON.stringify(defineImport)}).AcidCatServerHttpHandler | undefined;\n` +
+          `  export function getAcidCatMcp(event?: import("nuxt/server").RequestEvent): import(${JSON.stringify(defineImport)}).AcidCatServerMcpHandler | undefined;\n` +
           `  export function closeAcidCatServer(): Promise<void>;\n` +
           `}\n`,
       },
@@ -277,18 +278,38 @@ function registerClientCatalogTemplate(params: {
   >["catalog"];
 }): void {
   const { nuxt, core, clientTarget, loadAndCheck } = params;
+  const getCatalogTs = () => {
+    const current = loadAndCheck();
+    return generate(current, core, { targets: [clientTarget] });
+  };
   const catalogTemplate = addTemplate({
     filename: "acid-cat/catalog.ts",
     write: true,
-    getContents: () => {
-      const current = loadAndCheck();
-      return generate(current, core, { targets: [clientTarget] });
-    },
+    getContents: getCatalogTs,
+  });
+  // Nitro v2 (Rollup) skips TypeScript transforms inside node_modules/, which includes
+  // Nuxt 4's default buildDir (node_modules/.cache/nuxt/.nuxt). Emit a type-stripped
+  // ESM twin alongside a .d.mts re-export and alias Nitro to it so server code can
+  // import #acid-cat on both Nitro v2 and Nitro v3 while keeping full TypeScript types.
+  const catalogJsTemplate = addTemplate({
+    filename: "acid-cat/catalog.mjs",
+    write: true,
+    getContents: () => stripTypeScriptTypes(getCatalogTs(), { mode: "strip" }),
+  });
+  addTemplate({
+    filename: "acid-cat/catalog.d.mts",
+    write: true,
+    getContents: () => 'export * from "./catalog";\n',
   });
   nuxt.options.alias["#acid-cat"] = catalogTemplate.dst;
   const runtimeAlias =
     core === "effect" ? "#acid-cat/runtime-effect" : "#acid-cat/runtime-ts";
   nuxt.options.alias[runtimeAlias] = catalogTemplate.dst;
+  nuxt.options.nitro.alias = {
+    ...nuxt.options.nitro.alias,
+    "#acid-cat": catalogJsTemplate.dst,
+    [runtimeAlias]: catalogJsTemplate.dst,
+  };
 }
 
 function isStaticGeneration(nuxt: Nuxt): boolean {

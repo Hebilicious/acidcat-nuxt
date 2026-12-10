@@ -11,5 +11,5 @@ export default defineHandler(async (event) => {
   if (event.req.headers.get("upgrade")?.toLowerCase() === "websocket") {
     return attachCrossWsHooks(event.req, hooks);
   }
-  return await serveHttpRequest(getAcidCatHttp(), event.req);
+  return await serveHttpRequest(getAcidCatHttp(event), event.req, event);
 });
