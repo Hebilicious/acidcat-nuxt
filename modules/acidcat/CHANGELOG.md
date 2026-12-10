@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.3](https://github.com/Hebilicious/acidcat-nuxt/compare/acidcat/v0.1.2...acidcat/v0.1.3) (2026-12-10)
+
+
+### Bug Fixes
+
+* **acidcat:** fall back to Bun.Transpiler when stripping #acid-cat types ([#9](https://github.com/Hebilicious/acidcat-nuxt/issues/9)) ([b35502f](https://github.com/Hebilicious/acidcat-nuxt/commit/b35502f4d5b2c3a44ab138bc64510afab0ac1521))
+
 ## [0.1.2](https://github.com/Hebilicious/acidcat-nuxt/compare/acidcat/v0.1.1...acidcat/v0.1.2) (2026-12-10)
 
 
