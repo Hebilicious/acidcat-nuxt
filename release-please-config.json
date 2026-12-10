@@ -1,12 +1,16 @@
 {
   "$schema": "https://raw.githubusercontent.com/googleapis/release-please/main/schemas/config.json",
   "bump-minor-pre-major": true,
-  "pull-request-header": "Merge this pull request to tag a release of the template. Consumers pin the tag in `generator.templates`.",
+  "always-update": true,
+  "pull-request-header": "Merge this pull request to tag a release of `@hebilicious/acidcat-nuxt` and trigger npm trusted publishing.",
   "packages": {
-    ".": {
+    "modules/acidcat": {
       "release-type": "node",
-      "package-name": "nuxt-module-template",
-      "include-component-in-tag": false
+      "package-name": "@hebilicious/acidcat-nuxt",
+      "component": "acidcat",
+      "tag-separator": "/",
+      "include-v-in-tag": true,
+      "include-component-in-tag": true
     }
   }
 }

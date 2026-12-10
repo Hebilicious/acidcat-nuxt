@@ -2,15 +2,15 @@ language: "typescript"
 layer: "automation"
 
 project:
-  title: "nuxt-module-template"
-  description: "Repository-wide checks, the git hooks, the template check, and the one task that runs every proof."
+  title: "acidcat-nuxt"
+  description: "Repository-wide checks, git hooks, and the verify task for @hebilicious/acidcat-nuxt."
 
 toolchains:
   default: ["javascript", "node", "pnpm"]
 
 tasks:
   verify:
-    description: "Every check and every proof: formatting, lint, types, authorship, the template, and each module's tasks."
+    description: "Every check and every proof: formatting, lint, types, authorship, hooks, and module tasks."
     command: "noop"
     deps:
       - "format-check"
@@ -18,8 +18,6 @@ tasks:
       - "typecheck"
       - "authorship-check"
       - "hooks-check"
-      - "template-check"
-      - "evals:test"
       - "#nuxt-module:format-check"
       - "#nuxt-module:lint"
       - "#nuxt-module:typecheck"
@@ -27,10 +25,10 @@ tasks:
       - "#nuxt-module:test"
 
   lint:
-    description: "Lint the repository's own configs, tools and evals with oxlint; each module lints itself after generating its Nuxt types."
+    description: "Lint the repository's own configs with oxlint; each module lints itself after generating its Nuxt types."
     command: "oxlint"
-    args: ["--type-aware", "--deny-warnings", "oxlint.config.ts", "oxfmt.config.ts", "tools", "evals"]
-    inputs: ["*.config.ts", "tools/**/*.ts", "evals/**/*.ts", "tsconfig.json"]
+    args: ["--type-aware", "--deny-warnings", "oxlint.config.ts", "oxfmt.config.ts"]
+    inputs: ["*.config.ts", "tsconfig.json"]
 
   format:
     description: "Format the repository's TypeScript, JSON, YAML and Markdown with oxfmt and Ultracite's settings."
@@ -47,16 +45,10 @@ tasks:
       cache: false
 
   typecheck:
-    description: "Type-check the repository's own configs, tools and evals."
+    description: "Type-check the repository's own configs."
     command: "tsc"
     args: ["-p", "tsconfig.json"]
-    inputs: ["*.config.ts", "tools/*.ts", "evals/**/*.ts", "tsconfig.json"]
-
-  template-check:
-    description: "Render the nuxt-module template as modules/example and fail when any file differs from the committed one."
-    command: "node"
-    args: ["tools/template-check.ts"]
-    inputs: ["nuxt-module/**/*", "modules/example/**/*", "tools/template-check.ts"]
+    inputs: ["*.config.ts", "tsconfig.json"]
 
   authorship-check:
     description: "Refuse AI attribution in the commits this branch adds; pass a range after -- to check another."
