@@ -1,0 +1,9 @@
+{
+  "extends": "../../../playground/.nuxt/tsconfig.server.json",
+  "compilerOptions": {
+    "paths": {
+      "#acid-cat": ["../../../playground/.nuxt/acid-cat/catalog"]
+    }
+  },
+  "include": ["./server/**/*", "./nuxt.config.ts"]
+}

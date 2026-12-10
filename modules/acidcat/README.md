@@ -107,7 +107,7 @@ export default defineAcidCatServer({
 });
 ```
 
-On server shutdown, the Nitro close plugin aborts `settings.closing` to end open SSE and WebSocket streams cleanly and disposes the MCP handler.
+On server shutdown, the Nitro close plugin aborts `settings.closing` to end open SSE and WebSocket streams cleanly and disposes the MCP handler. Inside `createContext(request)`, call `getAcidCatEvent(request)` from `@hebilicious/acidcat-nuxt/server` to read the active Nuxt `RequestEvent` (for example Cloudflare Workers `event.context.cloudflare?.env` bindings or `useRuntimeConfig(event)`).
 
 ### Opt-in WebSocket events
 

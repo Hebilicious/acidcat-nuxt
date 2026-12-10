@@ -1,4 +1,17 @@
 import type { AllowedOrigins } from "@acid-cat/spec-ts";
+import type { RequestEvent } from "nuxt/server";
+
+const requestEvents = new WeakMap<Request, RequestEvent>();
+
+/**
+ * Returns the Nuxt `RequestEvent` for an in-flight AcidCat HTTP or MCP request,
+ * or `undefined` outside a server request. Use this inside `createContext(request)`
+ * to access runtime bindings such as Cloudflare Workers `event.context.cloudflare?.env`
+ * or `useRuntimeConfig(event)`.
+ */
+export function getAcidCatEvent(request: Request): RequestEvent | undefined {
+  return requestEvents.get(request);
+}
 
 export interface AcidCatHttpFactorySettings {
   readonly base: string;
@@ -141,12 +154,45 @@ export function missingHttpSurfaceResponse(): Response {
 
 export async function serveHttpRequest(
   handler: AcidCatServerHttpHandler | undefined,
-  request: Request
+  request: Request,
+  event?: RequestEvent
 ): Promise<Response> {
   if (handler === undefined) {
     return missingHttpSurfaceResponse();
   }
-  return await handler(request);
+  if (event !== undefined) {
+    requestEvents.set(request, event);
+  }
+  try {
+    return await handler(request);
+  } finally {
+    if (event !== undefined) {
+      requestEvents.delete(request);
+    }
+  }
+}
+
+export async function serveMcpRequest(
+  handler: AcidCatServerMcpHandler | undefined,
+  request: Request,
+  event?: RequestEvent
+): Promise<Response> {
+  if (handler === undefined) {
+    return new Response("Not Found", {
+      status: 404,
+      headers: { "cache-control": "no-store" },
+    });
+  }
+  if (event !== undefined) {
+    requestEvents.set(request, event);
+  }
+  try {
+    return await handler(request);
+  } finally {
+    if (event !== undefined) {
+      requestEvents.delete(request);
+    }
+  }
 }
 
 export async function disposeMcpHandler(
