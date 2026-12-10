@@ -1,4 +1,4 @@
-import { check } from "@acid-cat/cli";
+import { check, isCatalog } from "@acid-cat/cli";
 import type { CatalogDocument } from "@acid-cat/spec-ts";
 
 export interface HttpModuleOption {
@@ -99,10 +99,12 @@ function parseCatalogDocument(
       `@hebilicious/acidcat-nuxt: invalid catalog ${sourceLabel}:\n- ${report.errors.join("\n- ")}`
     );
   }
-  // SAFETY: @acid-cat/cli check() validates parsed against schemas/catalog.schema.json and isCatalog before returning zero errors.
-  // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- @acid-cat/cli check() runs isCatalog internally and guarantees CatalogDocument when errors is empty
-  const catalog = parsed as CatalogDocument;
-  return { catalog, warnings: report.warnings };
+  if (!isCatalog(parsed)) {
+    throw new Error(
+      `@hebilicious/acidcat-nuxt: invalid catalog ${sourceLabel}: document does not match catalog structure.`
+    );
+  }
+  return { catalog: parsed, warnings: report.warnings };
 }
 
 export function validateCatalogText(
